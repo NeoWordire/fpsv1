@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://bv6xeswveoeq6"]
+
+[ext_resource type="Script" uid="uid://c1sapp3bsvydm" path="res://character_body_3d.gd" id="1_a202f"]
+[ext_resource type="PackedScene" uid="uid://24m62kcardee" path="res://v_4_inherited.tscn" id="2_jka67"]
+[ext_resource type="Script" uid="uid://bi2ieh0hy5nx" path="res://addons/zylann.hterrain/hterrain.gd" id="2_r3fl7"]
+[ext_resource type="Resource" uid="uid://doo3hk1dbfbsi" path="res://data/data.hterrain" id="3_jka67"]
+[ext_resource type="Script" uid="uid://bh3f5o6v5de6p" path="res://addons/zylann.hterrain/hterrain_texture_set.gd" id="4_i5arm"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_noarx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a0tk4"]
+
+[sub_resource type="Environment" id="Environment_a202f"]
+background_mode = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a202f"]
+top_radius = 0.0
+
+[sub_resource type="Resource" id="Resource_wc5p8"]
+script = ExtResource("4_i5arm")
+mode = 0
+textures = [[], []]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shape = SubResource("WorldBoundaryShape3D_noarx")
+
+[node name="char" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.1275167, -0.051801443)
+script = ExtResource("1_a202f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="char"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52792835, 0)
+shape = SubResource("CapsuleShape3D_a0tk4")
+
+[node name="remote" type="Node3D" parent="char"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3942266, 0)
+
+[node name="v4" parent="char/remote" instance=ExtResource("2_jka67")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="char"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24014449, 0)
+target_position = Vector3(0, 0, -100)
+
+[node name="Camera3D" type="Camera3D" parent="char"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34094787, -0.012057424)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a202f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.15067418, 0.9885835, 0, -0.9885835, 0.15067418, 0, 9.881727, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1840396, -7.5784636)
+mesh = SubResource("CylinderMesh_a202f")
+
+[node name="HTerrain" type="Node3D" parent="."]
+script = ExtResource("2_r3fl7")
+centered = true
+_terrain_data = ExtResource("3_jka67")
+chunk_size = 32
+collision_enabled = true
+collision_layer = 1
+collision_mask = 1
+shader_type = "Classic4Lite"
+custom_shader = null
+custom_globalmap_shader = null
+texture_set = SubResource("Resource_wc5p8")
+render_layers = 1
+cast_shadow = 1
+shader_params/u_ground_uv_scale = 20
+shader_params/u_depth_blending = true
+shader_params/u_triplanar = null
+shader_params/u_tile_reduction = null
+metadata/_custom_type_script = "uid://bi2ieh0hy5nx"

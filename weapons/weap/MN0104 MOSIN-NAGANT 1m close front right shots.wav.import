@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cugw2shv1chm3"
+path="res://.godot/imported/MN0104 MOSIN-NAGANT 1m close front right shots.wav-ca01187f646832e6ed3dbca844f9b86e.sample"
+
+[deps]
+
+source_file="res://weapons/weap/MN0104 MOSIN-NAGANT 1m close front right shots.wav"
+dest_files=["res://.godot/imported/MN0104 MOSIN-NAGANT 1m close front right shots.wav-ca01187f646832e6ed3dbca844f9b86e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

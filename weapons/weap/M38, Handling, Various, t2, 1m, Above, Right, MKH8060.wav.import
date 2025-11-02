@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cky65pifi3uvs"
+path="res://.godot/imported/M38, Handling, Various, t2, 1m, Above, Right, MKH8060.wav-7c8766963286e371a4981e9be28d8b8b.sample"
+
+[deps]
+
+source_file="res://weapons/weap/M38, Handling, Various, t2, 1m, Above, Right, MKH8060.wav"
+dest_files=["res://.godot/imported/M38, Handling, Various, t2, 1m, Above, Right, MKH8060.wav-7c8766963286e371a4981e9be28d8b8b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
